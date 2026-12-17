@@ -1,9 +1,9 @@
 [
   {
     "slug": "hermes-blockzen",
-    "name": "BlockZen",
-    "category": "Puzzle Game",
-    "description": "Minimalist offline 8x8 wooden block puzzle game with haptic feedback.",
+    "name": "Blockzen",
+    "category": "Android App",
+    "description": "Offline-first Android experience by Madmax Studio.",
     "icon": "",
     "play_store_url": "",
     "privacy_url": "apps/hermes-blockzen/privacy.html",
