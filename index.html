@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madmax Studio — Apps & Games</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent2: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(99,102,241,0.18), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(6,182,212,0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated Header */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 40px;
+      text-align: center;
+      animation: fadeDown 0.8s ease forwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.35);
+      color: #c7d2fe;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 12px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 30%, #818cf8 70%, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Grid */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s, box-shadow 0.35s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.65s ease forwards;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99,102,241,0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(99,102,241,0.18);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .icon-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, #4f46e5, #0891b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .app-cat {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      min-height: 44px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: scale(1.04); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.09);
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      padding: 28px 20px 50px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge"><span class="dot"></span> Independent Android Studio</div>
+    <h1>Madmax Studio</h1>
+    <p>Fast, offline-first Android apps and games crafted for everyday utility and pure fun. Privacy policies and terms for every release live right here.</p>
+  </header>
+
+  <main>
+    <div id="apps-grid" class="grid"></div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Madmax Studio · All apps listed with dedicated Privacy Policy & Terms of Service.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Sample inline SVG icon used automatically until a real app icon is uploaded
+    const SAMPLE_ICON = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <rect width="100" height="100" rx="22" fill="url(#g)"/>
+        <rect x="24" y="24" width="22" height="22" rx="5" fill="#fff" opacity="0.95"/>
+        <rect x="54" y="24" width="22" height="22" rx="5" fill="#fff" opacity="0.65"/>
+        <rect x="24" y="54" width="22" height="22" rx="5" fill="#fff" opacity="0.65"/>
+        <rect x="54" y="54" width="22" height="22" rx="5" fill="#fff" opacity="0.95"/>
+      </svg>
+    `);
+
+    async function loadApps() {
+      const grid = document.getElementById("apps-grid");
+      try {
+        const res = await fetch("apps.json?v=" + Date.now());
+        const apps = await res.json();
+        grid.innerHTML = apps.map((app, i) => `
+          <article class="card" style="animation-delay: ${i * 0.08}s">
+            <div class="card-top">
+              <div class="icon-wrap">
+                <img src="${app.icon || SAMPLE_ICON}" alt="${app.name} icon" onerror="this.src='${SAMPLE_ICON}'" />
+              </div>
+              <div>
+                <div class="app-title">${app.name}</div>
+                <div class="app-cat">${app.category || "Android App"}</div>
+              </div>
+            </div>
+            <p class="app-desc">${app.description || ""}</p>
+            <div class="links">
+              ${app.play_store_url ? `<a class="btn btn-primary" href="${app.play_store_url}" target="_blank" rel="noopener">Google Play</a>` : ""}
+              <a class="btn btn-ghost" href="${app.privacy_url}">Privacy Policy</a>
+              <a class="btn btn-ghost" href="${app.terms_url}">Terms</a>
+            </div>
+          </article>
+        `).join("");
+      } catch (e) {
+        grid.innerHTML = `<p style="color:#94a3b8;text-align:center;grid-column:1/-1;">Apps are loading soon.</p>`;
+      }
+    }
+    loadApps();
+  </script>
+</body>
+</html>
